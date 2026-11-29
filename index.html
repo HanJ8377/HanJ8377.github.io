@@ -141,6 +141,12 @@ tbody th span { display: block; color: var(--muted); font-weight: 400; }
 .tc .pass { color: var(--accent); font-weight: 600; }
 .tc .fail { padding: 0.125rem 0.375rem; border-radius: 3px; background: var(--ink); color: var(--bg); font-weight: 600; }
 .video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; margin-block: 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--tint); }
+/* On phones and tablets the Drive player covers the video with its controls, so show a button that opens it on its own page. */
+@media screen and (max-width: 52rem), screen and (hover: none) and (pointer: coarse) {
+  .video { display: none; }
+  .video-link { display: block; width: 100%; margin-block: 0.75rem; padding: 1.5rem 1rem; border: 1px solid var(--accent); border-radius: 6px; background: var(--tint); font-weight: 600; text-align: center; text-decoration: none; }
+  .video-link::before { content: "\25B6\FE0E"; display: block; margin-bottom: 0.25rem; font-size: 1.75rem; line-height: 1.2; }
+}
 
 nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; }
 .lang { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; font-size: var(--fs-s); }
@@ -543,7 +549,7 @@ nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-item
             </div>
           </div>
         </dd></div>
-        <div class="row"><dt>테스트 케이스 생성기</dt><dd><p>반복되는 테스트 케이스 초안 작성을 돕기 위해 Claude API로 만든 도구입니다.<br>제가 작성하는 스타일에 맞춰 테스트 케이스를 생성할 수 있도록 구현했습니다.<br>생성된 초안은 직접 검토하고 수정할 수 있습니다.</p><iframe class="video" src="https://drive.google.com/file/d/1uBqgK68Q7wab8b-u_aEKh5f4ARqK4U5G/preview" title="테스트 케이스 생성기 시연 영상" allow="fullscreen" allowfullscreen></iframe><a href="https://drive.google.com/file/d/1uBqgK68Q7wab8b-u_aEKh5f4ARqK4U5G/view?usp=drive_link" target="_blank" rel="noopener">시연 영상을 새 창에서 보기</a></dd></div>
+        <div class="row"><dt>테스트 케이스 생성기</dt><dd><p>반복되는 테스트 케이스 초안 작성을 돕기 위해 Claude API로 만든 도구입니다.<br>제가 작성하는 스타일에 맞춰 테스트 케이스를 생성할 수 있도록 구현했습니다.<br>생성된 초안은 직접 검토하고 수정할 수 있습니다.</p><iframe class="video" src="https://drive.google.com/file/d/1uBqgK68Q7wab8b-u_aEKh5f4ARqK4U5G/preview" title="테스트 케이스 생성기 시연 영상" allow="fullscreen" allowfullscreen></iframe><a class="video-link" href="https://drive.google.com/file/d/1uBqgK68Q7wab8b-u_aEKh5f4ARqK4U5G/preview" target="_blank" rel="noopener">시연 영상을 새 창에서 보기</a></dd></div>
         <div class="row wide"><dt>테스트 케이스 샘플</dt><dd class="sheet">
           <p>실무에서 사용한 문서 구성과 작성 방식을 바탕으로 만든 샘플입니다.</p>
           <p class="note">테스트 내용과 결과는 모두 예시이며, 실제 서비스의 테스트 결과가 아닙니다.</p>
@@ -902,7 +908,7 @@ nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-item
             </div>
           </div>
         </dd></div>
-        <div class="row"><dt>Test case generator</dt><dd><p>I built this tool with the Claude API to help with the repetitive work of drafting test cases.<br>It generates test cases that follow my writing style.<br>The generated drafts can be reviewed and edited.</p><iframe class="video" src="https://drive.google.com/file/d/1uBqgK68Q7wab8b-u_aEKh5f4ARqK4U5G/preview" title="Test case generator demo video" allow="fullscreen" allowfullscreen></iframe><a href="https://drive.google.com/file/d/1uBqgK68Q7wab8b-u_aEKh5f4ARqK4U5G/view?usp=drive_link" target="_blank" rel="noopener">Watch the demo video in a new window</a></dd></div>
+        <div class="row"><dt>Test case generator</dt><dd><p>I built this tool with the Claude API to help with the repetitive work of drafting test cases.<br>It generates test cases that follow my writing style.<br>The generated drafts can be reviewed and edited.</p><iframe class="video" src="https://drive.google.com/file/d/1uBqgK68Q7wab8b-u_aEKh5f4ARqK4U5G/preview" title="Test case generator demo video" allow="fullscreen" allowfullscreen></iframe><a class="video-link" href="https://drive.google.com/file/d/1uBqgK68Q7wab8b-u_aEKh5f4ARqK4U5G/preview" target="_blank" rel="noopener">Watch the demo video in a new window</a></dd></div>
         <div class="row wide"><dt>Test case sample</dt><dd class="sheet">
           <p>This sample is based on the document structure and writing style I have used at work.</p>
           <p class="note">All test cases and results are examples, not results from a real service.</p>
