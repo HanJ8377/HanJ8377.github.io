@@ -247,6 +247,28 @@ nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-item
 @keyframes demo-tap { 50% { transform: scale(0.65); opacity: 0.9; } }
 @keyframes demo-drag { to { transform: translateX(5rem); } }
 @keyframes demo-swipe { to { transform: translateY(-9rem); } }
+.demo-screen { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding: 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--tint); overflow: hidden; }
+.demo-screen .mock { background: var(--bg); cursor: pointer; }
+.demo-status { min-height: 1.7em; margin: 0; font-size: var(--fs-s); text-align: center; }
+/* Covers the example screen before playback, so its buttons are not mistaken for the Play button. */
+.demo .demo-cover { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 1rem; border: 0; border-radius: 0; background: rgba(10, 24, 19, 0.93); color: #fff; text-align: center; }
+.demo .demo-cover[hidden] { display: none; }
+.demo .demo-cover:hover { background: rgba(10, 24, 19, 0.87); }
+.demo .demo-cover:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.demo-cover .icon { position: relative; width: 5rem; height: 5rem; border-radius: 50%; background: #fff; }
+.demo-cover .icon::before { content: ""; position: absolute; top: 1.5rem; left: 1.875rem; border-style: solid; border-width: 1rem 0 1rem 1.625rem; border-color: transparent transparent transparent #0b6b50; }
+.demo-cover strong { font-size: 1.25rem; }
+/* Shown over the last screen only, so the status line above it stays readable. */
+.demo-screen .demo-status { grid-area: 1 / 1; }
+.demo-screen .mock, .demo .demo-again { grid-area: 2 / 1; }
+.demo .demo-again { position: relative; border-radius: 10px; background: rgba(10, 24, 19, 0.75); }
+.demo .demo-again:hover { background: rgba(10, 24, 19, 0.65); }
+.demo-again .icon { display: grid; place-items: center; }
+.demo-again .icon::before { content: none; }
+.demo-again svg { width: 3rem; height: 3rem; fill: #0b6b50; }
+.demo-play::before { content: ""; display: inline-block; margin-right: 0.5rem; border-style: solid; border-width: 0.375rem 0 0.375rem 0.625rem; border-color: transparent transparent transparent currentColor; }
+.demo.playing .demo-play::before { width: 0.25rem; height: 0.75rem; border-width: 0 0.1875rem; border-color: currentColor; vertical-align: -0.0625rem; }
+@media (max-width: 52rem) { .demo .demo-play { flex: 1 1 100%; padding-block: 0.625rem; font-size: 1rem; } }
 @media print { .demo { display: none; } }
 .sheet > a { justify-self: start; }
 </style>
@@ -277,7 +299,12 @@ nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-item
             <div class="demo-player">
               <div class="demo-main">
                 <div class="demo-stage">
-                  <div class="mock" id="demo-mock" aria-hidden="true"><p class="mock-body">시연 화면을 불러오지 못했습니다. Chrome이나 Safari에서 이 페이지를 열어 주세요.</p></div>
+                  <div class="demo-screen">
+                    <p class="demo-status" id="demo-status"></p>
+                    <div class="mock" id="demo-mock" aria-hidden="true"><p class="mock-body">시연 화면을 불러오지 못했습니다. Chrome이나 Safari에서 이 페이지를 열어 주세요.</p></div>
+                    <button type="button" class="demo-cover" id="demo-cover" hidden><span class="icon" aria-hidden="true"></span><strong>시연 재생</strong><span id="demo-length"></span></button>
+                    <button type="button" class="demo-cover demo-again" id="demo-again" hidden><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg></span><strong>다시 보기</strong></button>
+                  </div>
                   <p class="demo-caption"><span class="note" id="demo-count"></span><strong id="demo-action"></strong></p>
                 </div>
                 <div class="demo-progress" aria-hidden="true"><div id="demo-fill"></div></div>
@@ -370,7 +397,12 @@ nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-item
             <div class="demo-player">
               <div class="demo-main">
                 <div class="demo-stage">
-                  <div class="mock" id="demo-mock" aria-hidden="true"><p class="mock-body">The demo could not be loaded. Please open this page in Chrome or Safari.</p></div>
+                  <div class="demo-screen">
+                    <p class="demo-status" id="demo-status"></p>
+                    <div class="mock" id="demo-mock" aria-hidden="true"><p class="mock-body">The demo could not be loaded. Please open this page in Chrome or Safari.</p></div>
+                    <button type="button" class="demo-cover" id="demo-cover" hidden><span class="icon" aria-hidden="true"></span><strong>Play demo</strong><span id="demo-length"></span></button>
+                    <button type="button" class="demo-cover demo-again" id="demo-again" hidden><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg></span><strong>Replay</strong></button>
+                  </div>
                   <p class="demo-caption"><span class="note" id="demo-count"></span><strong id="demo-action"></strong></p>
                 </div>
                 <div class="demo-progress" aria-hidden="true"><div id="demo-fill"></div></div>
@@ -558,6 +590,7 @@ let current = 0;
 let done = 0; // actions finished in the current step
 let timer = null;
 let frameKey = "";
+let started = false; // the cover stays on until playback starts or a step is chosen
 
 function make(tag, className, text) {
   const el = document.createElement(tag);
@@ -619,7 +652,13 @@ function render() {
   if ($("how").textContent !== step.how) $("how").textContent = step.how;
   const size = (list) => list.reduce((sum, s) => sum + s.items.length, 0);
   $("fill").style.width = ((size(steps.slice(0, current)) + done) / size(steps) * 100) + "%";
-  $("play").textContent = timer ? "일시정지" : "재생";
+  const ended = done === step.items.length;
+  $("play").textContent = timer ? "일시정지" : ended ? "다시 보기" : started ? "이어서 재생" : "재생";
+  $("status").textContent = !started ? "" : timer ? "자동 재생 중입니다. 화면을 누르면 멈춥니다." : ended ? "재생이 끝났습니다. 화면을 누르면 다시 재생합니다." : "멈췄습니다. 화면을 누르면 이어서 재생합니다.";
+  const seconds = Math.round(size(steps) * 1.4);
+  $("length").textContent = "누르면 자동으로 재생됩니다 (약 " + seconds + "초)";
+  $("cover").hidden = started;
+  $("again").hidden = !ended;
   $("prev").disabled = current === 0;
   $("next").disabled = current === steps.length - 1;
   [...$("steps").querySelectorAll("button")].forEach((b, i) => {
@@ -647,6 +686,7 @@ function tick() {
 
 function start(fromBeginning) {
   pause();
+  started = true;
   if (fromBeginning || done === steps[current].items.length) { current = 0; done = 0; }
   schedule();
   render();
@@ -654,6 +694,7 @@ function start(fromBeginning) {
 
 function show(i) {
   pause();
+  started = true;
   current = i;
   done = 0;
   render();
@@ -674,6 +715,8 @@ function choose(index) {
   }));
   [...$("scenarios").children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)));
   show(0);
+  started = false;
+  render();
 }
 
 scenarios.forEach((scenario, i) => {
@@ -682,9 +725,15 @@ scenarios.forEach((scenario, i) => {
   button.addEventListener("click", () => choose(i));
   $("scenarios").append(button);
 });
-$("play").addEventListener("click", () => {
+function toggle() {
   if (timer) { pause(); render(); } else { start(false); }
-});
+}
+$("play").addEventListener("click", toggle);
+$("mock").addEventListener("click", toggle);
+["cover", "again"].forEach((id) => $(id).addEventListener("click", () => {
+  start(false);
+  $("play").focus({ preventScroll: true }); // the pressed button is gone, so keep keyboard focus in the player
+}));
 $("prev").addEventListener("click", () => show(Math.max(0, current - 1)));
 $("next").addEventListener("click", () => show(Math.min(steps.length - 1, current + 1)));
 $("restart").addEventListener("click", () => start(true));
@@ -808,6 +857,7 @@ let current = 0;
 let done = 0; // actions finished in the current step
 let timer = null;
 let frameKey = "";
+let started = false; // the cover stays on until playback starts or a step is chosen
 
 function make(tag, className, text) {
   const el = document.createElement(tag);
@@ -869,7 +919,13 @@ function render() {
   if ($("how").textContent !== step.how) $("how").textContent = step.how;
   const size = (list) => list.reduce((sum, s) => sum + s.items.length, 0);
   $("fill").style.width = ((size(steps.slice(0, current)) + done) / size(steps) * 100) + "%";
-  $("play").textContent = timer ? "Pause" : "Play";
+  const ended = done === step.items.length;
+  $("play").textContent = timer ? "Pause" : ended ? "Replay" : started ? "Resume" : "Play";
+  $("status").textContent = !started ? "" : timer ? "Playing automatically. Press the screen to pause." : ended ? "The demo has ended. Press the screen to replay." : "Paused. Press the screen to resume.";
+  const seconds = Math.round(size(steps) * 1.4);
+  $("length").textContent = "Press to play automatically (about " + seconds + " seconds)";
+  $("cover").hidden = started;
+  $("again").hidden = !ended;
   $("prev").disabled = current === 0;
   $("next").disabled = current === steps.length - 1;
   [...$("steps").querySelectorAll("button")].forEach((b, i) => {
@@ -897,6 +953,7 @@ function tick() {
 
 function start(fromBeginning) {
   pause();
+  started = true;
   if (fromBeginning || done === steps[current].items.length) { current = 0; done = 0; }
   schedule();
   render();
@@ -904,6 +961,7 @@ function start(fromBeginning) {
 
 function show(i) {
   pause();
+  started = true;
   current = i;
   done = 0;
   render();
@@ -924,6 +982,8 @@ function choose(index) {
   }));
   [...$("scenarios").children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)));
   show(0);
+  started = false;
+  render();
 }
 
 scenarios.forEach((scenario, i) => {
@@ -932,9 +992,15 @@ scenarios.forEach((scenario, i) => {
   button.addEventListener("click", () => choose(i));
   $("scenarios").append(button);
 });
-$("play").addEventListener("click", () => {
+function toggle() {
   if (timer) { pause(); render(); } else { start(false); }
-});
+}
+$("play").addEventListener("click", toggle);
+$("mock").addEventListener("click", toggle);
+["cover", "again"].forEach((id) => $(id).addEventListener("click", () => {
+  start(false);
+  $("play").focus({ preventScroll: true }); // the pressed button is gone, so keep keyboard focus in the player
+}));
 $("prev").addEventListener("click", () => show(Math.max(0, current - 1)));
 $("next").addEventListener("click", () => show(Math.min(steps.length - 1, current + 1)));
 $("restart").addEventListener("click", () => start(true));
