@@ -142,12 +142,6 @@ tbody th span { display: block; color: var(--muted); font-weight: 400; }
 .tc .pass { color: var(--accent); font-weight: 600; }
 .tc .fail { padding: 0.125rem 0.375rem; border-radius: 3px; background: var(--ink); color: var(--bg); font-weight: 600; }
 .video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; margin-block: 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--tint); }
-/* On phones and tablets the Drive player covers the video with its controls, so show a button that opens it on its own page. */
-@media screen and (max-width: 52rem), screen and (hover: none) and (pointer: coarse) {
-  .video { display: none; }
-  .video-link { display: block; width: 100%; margin-block: 0.75rem; padding: 1.5rem 1rem; border: 1px solid var(--accent); border-radius: 6px; background: var(--tint); font-weight: 600; text-align: center; text-decoration: none; }
-  .video-link::before { content: "\25B6\FE0E"; display: block; margin-bottom: 0.25rem; font-size: 1.75rem; line-height: 1.2; }
-}
 
 nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; }
 .lang { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; font-size: var(--fs-s); }
@@ -323,7 +317,7 @@ nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-item
     </section>
     <section class="block" id="generator">
       <h2>테스트 케이스 생성기</h2>
-      <div class="sheet"><p>반복되는 테스트 케이스 초안 작성을 돕기 위해 Claude API로 만든 도구입니다.<br>제가 작성하는 스타일에 맞춰 테스트 케이스를 생성할 수 있도록 구현했습니다.<br>생성된 초안은 직접 검토하고 수정할 수 있습니다.</p><iframe class="video" src="https://drive.google.com/file/d/1uBqgK68Q7wab8b-u_aEKh5f4ARqK4U5G/preview" title="테스트 케이스 생성기 시연 영상" allow="fullscreen" allowfullscreen></iframe><a class="video-link" href="https://drive.google.com/file/d/1uBqgK68Q7wab8b-u_aEKh5f4ARqK4U5G/preview" target="_blank" rel="noopener">시연 영상을 새 창에서 보기</a></div>
+      <div class="sheet"><p>반복되는 테스트 케이스 초안 작성을 돕기 위해 Claude API로 만든 도구입니다.<br>제가 작성하는 스타일에 맞춰 테스트 케이스를 생성할 수 있도록 구현했습니다.<br>생성된 초안은 직접 검토하고 수정할 수 있습니다.</p><iframe class="video" src="https://www.youtube-nocookie.com/embed/KtcSHRthDj4?rel=0&amp;playsinline=1" title="테스트 케이스 생성기 시연 영상" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="video-link" href="https://youtu.be/KtcSHRthDj4" target="_blank" rel="noopener">YouTube에서 보기</a></div>
     </section>
     <section class="block" id="test-cases">
       <h2>테스트 케이스 샘플</h2>
@@ -421,7 +415,7 @@ nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-item
     </section>
     <section class="block" id="generator">
       <h2>Test case generator</h2>
-      <div class="sheet"><p>I built this tool with the Claude API to help with the repetitive work of drafting test cases.<br>It generates test cases that follow my writing style.<br>The generated drafts can be reviewed and edited.</p><iframe class="video" src="https://drive.google.com/file/d/1uBqgK68Q7wab8b-u_aEKh5f4ARqK4U5G/preview" title="Test case generator demo video" allow="fullscreen" allowfullscreen></iframe><a class="video-link" href="https://drive.google.com/file/d/1uBqgK68Q7wab8b-u_aEKh5f4ARqK4U5G/preview" target="_blank" rel="noopener">Watch the demo video in a new window</a></div>
+      <div class="sheet"><p>I built this tool with the Claude API to help with the repetitive work of drafting test cases.<br>It generates test cases that follow my writing style.<br>The generated drafts can be reviewed and edited.</p><iframe class="video" src="https://www.youtube-nocookie.com/embed/KtcSHRthDj4?rel=0&amp;playsinline=1" title="Test case generator demo video" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="video-link" href="https://youtu.be/KtcSHRthDj4" target="_blank" rel="noopener">Watch on YouTube</a></div>
     </section>
     <section class="block" id="test-cases">
       <h2>Test case sample</h2>
